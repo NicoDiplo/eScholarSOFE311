@@ -1,0 +1,175 @@
+/* Login page — loads after style.css and reuses its :root colors. */
+
+.loginCard {
+  max-width: 24rem;
+  margin: 24px auto 0;
+  padding: 32px;
+  background-color: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.loginCard h1 {
+  margin: 0 0 4px;
+  text-align: left;
+  font-size: 1.75rem;
+}
+
+.loginCard .loginIntro {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.loginCard .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.loginCard label {
+  font-weight: 600;
+}
+
+.loginCard input[type="text"],
+.loginCard input[type="email"],
+.loginCard input[type="password"],
+.loginCard input[type="date"],
+.loginCard input[type="tel"],
+.loginCard input[type="number"],
+.loginCard select {
+  padding: 10px 12px;
+  border: 1px solid #b9b0b0;
+  border-radius: 4px;
+  background-color: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.loginCard input:focus-visible,
+.loginCard select:focus-visible,
+.loginCard .loginButton:focus-visible,
+.loginCard a:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+}
+
+.loginCard a {
+  color: var(--maroon);
+}
+
+.loginCard .formRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.loginCard .rememberMe {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loginCard .rememberMe label {
+  font-weight: 400;
+}
+
+/* Same look as .registerButton on the home page */
+.loginCard .loginButton {
+  width: 100%;
+  padding: 14px 32px;
+  background-color: var(--maroon);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.loginCard .loginButton:hover {
+  background-color: var(--maroon-dark);
+}
+
+.loginCard .formError {
+  margin: 0 0 16px;
+  color: #b42318;
+}
+
+.loginCard .formError:empty {
+  display: none;
+}
+
+.loginCard .signupPrompt {
+  margin: 24px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.loginCard .fieldHint {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.loginCard .optionalLabel {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.loginCard .addressGroup {
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+}
+
+.loginCard .addressGroup legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.loginCard select:disabled {
+  background-color: var(--paper);
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------
+   Register page: wider card, multi-column form
+   3 columns on wide screens, 2 on tablets, 1 on phones
+   --------------------------------------------------------- */
+
+.loginCard.registerCard {
+  max-width: 72rem;
+}
+
+.registerCard .addressGroup {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+
+.registerCard .addressGroup > legend,
+.registerCard .addressGroup > .formError,
+.registerCard .addressGroup > .fullWidth {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 960px) {
+  .registerCard .addressGroup {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .registerCard .addressGroup {
+    grid-template-columns: 1fr;
+  }
+}
